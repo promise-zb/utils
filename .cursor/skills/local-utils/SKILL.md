@@ -10,7 +10,7 @@ description: >-
 
 # local-utils
 
-动手前先看 [docs/index.md](../../../docs/index.md)。改面积计算时再看 [docs/floor-area.md](../../../docs/floor-area.md)。改签名时再看 [docs/sign.md](../../../docs/sign.md)。
+动手前先看 [docs/index.md](../../../docs/index.md)。改面积计算时再看 [docs/floor-area.md](../../../docs/floor-area.md)。改签名时再看 [docs/sign.md](../../../docs/sign.md)。改 CIDR 对比时再看 [docs/cidr.md](../../../docs/cidr.md)。
 
 ## 每次都要遵守
 

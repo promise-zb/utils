@@ -37,3 +37,5 @@ pnpm fmt
 2. 建 `tools/<id>/`，纯逻辑放 `src/`，页面放 `web/index.tsx` 和 `app/index.tsx`。
 3. `web/src/App.tsx` 和 `app/App.tsx` 的 `pages` 里接上路由。
 4. 用户没说只做一端时，web 和 app 都要能用。
+
+CIDR 对比的说明在 [cidr.md](cidr.md)。

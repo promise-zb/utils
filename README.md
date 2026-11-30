@@ -4,12 +4,13 @@
 
 ## 工具
 
-| 工具         | 路径                | 做什么                                                           | 代码               |
-| ------------ | ------------------- | ---------------------------------------------------------------- | ------------------ |
-| 图纸面积计算 | `/tools/floor-area` | 识别图纸上的长度并计算面积。没有长度时提示「没有长度，无需计算」 | `tools/floor-area` |
-| 签名助手     | `/tools/sign`       | 给 PDF 手写签名。只在本机处理，不上传。Word 需先另存为 PDF       | `tools/sign`       |
+| 工具                | 路径                | 做什么                                                           | 代码               |
+| ------------------- | ------------------- | ---------------------------------------------------------------- | ------------------ |
+| 图纸面积计算        | `/tools/floor-area` | 识别图纸上的长度并计算面积。没有长度时提示「没有长度，无需计算」 | `tools/floor-area` |
+| 签名助手            | `/tools/sign`       | 给 PDF 手写签名。只在本机处理，不上传。Word 需先另存为 PDF       | `tools/sign`       |
+| CIDR 是否覆盖的对比 | `/tools/cidr`       | 对比基准网段是否覆盖其他网段。只接受带前缀的 CIDR                | `tools/cidr`       |
 
-更细的说明在 [docs/floor-area.md](docs/floor-area.md) 和 [docs/sign.md](docs/sign.md)。
+更细的说明在 [docs/floor-area.md](docs/floor-area.md)、[docs/sign.md](docs/sign.md) 和 [docs/cidr.md](docs/cidr.md)。
 
 ## 运行
 

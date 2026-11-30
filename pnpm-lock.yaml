@@ -20,6 +20,9 @@ importers:
 
   app:
     dependencies:
+      '@local/cidr':
+        specifier: workspace:*
+        version: link:../tools/cidr
       '@local/floor-area':
         specifier: workspace:*
         version: link:../tools/floor-area
@@ -108,6 +111,25 @@ importers:
         specifier: ^19.0.0
         version: 19.3.0(react@19.3.0)
 
+  tools/cidr:
+    dependencies:
+      cidr-tools:
+        specifier: ^13.0.4
+        version: 13.0.4
+      react:
+        specifier: ^19.0.0
+        version: 19.3.0
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.3.0(react@19.3.0)
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.13)(@types/react@19.2.18)(react@19.3.0)
+    devDependencies:
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.7(@types/node@26.6.6)(lightningcss@1.33.0)(terser@5.51.2)
+
   tools/floor-area:
     dependencies:
       '@local/ui-app':
@@ -178,6 +200,9 @@ importers:
 
   web:
     dependencies:
+      '@local/cidr':
+        specifier: workspace:*
+        version: link:../tools/cidr
       '@local/floor-area':
         specifier: workspace:*
         version: link:../tools/floor-area
@@ -1194,6 +1219,20 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@oxfmt/binding-linux-riscv64-musl@0.79.0':
+    resolution: {integrity: sha512-H2gb9bEBr5tcdP5FU8JYTfgOavXDorWcAAlwci/zEKF2jzgh/oEr/SAw6aHB9n3FLEvnKvOh0A1fjku+vgYoUA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxfmt/binding-linux-s390x-gnu@0.79.0':
+    resolution: {integrity: sha512-aZUbyWW5dSOxT/u6suWc4S9GVDt7YPPNMKQon+z79M8dpXmosadcFHAb7jBhpU7Hdsd2GN6/y3nd0JFTsGddZw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
   '@oxfmt/binding-linux-x64-gnu@0.79.0':
     resolution: {integrity: sha512-5pW/ZHYfjjQ71gQR+EKzDz8ZzWIDHlTUtWtxVFNgZbKxVZnRxiSXVrllbjpJtx1q8VtSPZ+Lyg9BLny3yw+PTA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1207,6 +1246,12 @@ packages:
     cpu: [x64]
     os: [linux]
     libc: [musl]
+
+  '@oxfmt/binding-openharmony-arm64@0.79.0':
+    resolution: {integrity: sha512-C5QDgJBtu9+/2BQScoP7ynv54PLOqfoSqhRWwI0D0RPOwYD4tYj0TUdJbXMO1fNegL/5zJiSOxkq6II2xvttWg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [openharmony]
 
   '@oxfmt/binding-win32-arm64-msvc@0.79.0':
     resolution: {integrity: sha512-zlW1m8M49vNGgqQF/ze80KW8pZMicnW2XDZGBHuYtXTRYn4ewvgpqN9wwoqb6uLZZfb1R1zaQWKEB8cs7KYjwA==}
@@ -1986,6 +2031,14 @@ packages:
     resolution: {integrity: sha512-NIxF55hv4nSqQswkAeiOi1r83xy8JldOFDTWiug55KBu9Jnblncd2U6ViHmYgHf01TPZS77NJBhBMKdWj9HQMQ==}
     engines: {node: '>=8'}
 
+  cidr-regex@7.1.2:
+    resolution: {integrity: sha512-D8F5oI0M5PagJvTjyycBf7LG+LufTNLrg0WY9J0cPUuG1dIWC2hFvl5SNQr8btm4Qtl7bS7IPvhw/+30IyhBmA==}
+    engines: {node: '>=22'}
+
+  cidr-tools@13.0.4:
+    resolution: {integrity: sha512-2gZGh2NX9csasya2Wat+6gQbO4+lq9BUaY3V+Z0fZXZ6PtZX5mAYLTBk1/Cjp185+m2Te5aPEb+kvapRTGrWkw==}
+    engines: {node: '>=22'}
+
   cli-cursor@2.1.0:
     resolution: {integrity: sha512-8lgKz8LmCRYZZQDpRyT2m5rKJ08TnU4tR9FFFW2rxpxR1FzWi4PQ/NfyODchAatHaUgnSPVcx/R5w6NuTBzFiw==}
     engines: {node: '>=4'}
@@ -2433,6 +2486,10 @@ packages:
 
   invariant@2.2.4:
     resolution: {integrity: sha512-phJfQVBuaJM5raOpJjSfkiD6BpbCE4Ns//LaXl6wGYtUBY83nWS6Rf9tXm2e8VaK60JEjYldbPif/A2B1C2gNA==}
+
+  ip-bigint@10.0.4:
+    resolution: {integrity: sha512-gqRmLzWERE3bUOwCGMrFYdPsE7CprYGNFw+NwDA/+sBSu+RJD/Pw6w/lqqW8SSV6QkE0SNFNoQeHYaWb2oEBww==}
+    engines: {node: '>=22'}
 
   is-arrayish@0.3.4:
     resolution: {integrity: sha512-m6UrgzFVUYawGBh1dUsWR5M2Clqic9RVXC/9f8ceNlv2IcO9j9J/z8UoCLPqtsPBFNzEpfR3xftohbfqDx8EQA==}
@@ -4696,10 +4753,19 @@ snapshots:
   '@oxfmt/binding-linux-riscv64-gnu@0.79.0':
     optional: true
 
+  '@oxfmt/binding-linux-riscv64-musl@0.79.0':
+    optional: true
+
+  '@oxfmt/binding-linux-s390x-gnu@0.79.0':
+    optional: true
+
   '@oxfmt/binding-linux-x64-gnu@0.79.0':
     optional: true
 
   '@oxfmt/binding-linux-x64-musl@0.79.0':
+    optional: true
+
+  '@oxfmt/binding-openharmony-arm64@0.79.0':
     optional: true
 
   '@oxfmt/binding-win32-arm64-msvc@0.79.0':
@@ -5369,6 +5435,13 @@ snapshots:
 
   ci-info@3.9.0: {}
 
+  cidr-regex@7.1.2: {}
+
+  cidr-tools@13.0.4:
+    dependencies:
+      cidr-regex: 7.1.2
+      ip-bigint: 10.0.4
+
   cli-cursor@2.1.0:
     dependencies:
       restore-cursor: 2.0.0
@@ -5818,6 +5891,10 @@ snapshots:
   invariant@2.2.4:
     dependencies:
       loose-envify: 1.4.0
+
+  ip-bigint@10.0.4:
+    dependencies:
+      cidr-regex: 7.1.2
 
   is-arrayish@0.3.4: {}
 
@@ -6435,8 +6512,11 @@ snapshots:
       '@oxfmt/binding-linux-arm64-musl': 0.79.0
       '@oxfmt/binding-linux-ppc64-gnu': 0.79.0
       '@oxfmt/binding-linux-riscv64-gnu': 0.79.0
+      '@oxfmt/binding-linux-riscv64-musl': 0.79.0
+      '@oxfmt/binding-linux-s390x-gnu': 0.79.0
       '@oxfmt/binding-linux-x64-gnu': 0.79.0
       '@oxfmt/binding-linux-x64-musl': 0.79.0
+      '@oxfmt/binding-openharmony-arm64': 0.79.0
       '@oxfmt/binding-win32-arm64-msvc': 0.79.0
       '@oxfmt/binding-win32-ia32-msvc': 0.79.0
       '@oxfmt/binding-win32-x64-msvc': 0.79.0

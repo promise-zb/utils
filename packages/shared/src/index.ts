@@ -11,6 +11,12 @@ export const tools = [
     path: '/tools/sign',
     summary: '给 PDF 手写签名，文件只在本机',
   },
+  {
+    id: 'cidr',
+    name: 'CIDR 是否覆盖的对比',
+    path: '/tools/cidr',
+    summary: '对比基准网段是否覆盖其他网段',
+  },
 ] as const
 
 export type ToolId = (typeof tools)[number]['id']

@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { tools, type ToolId } from '@local/shared'
 import FloorAreaScreen from '@local/floor-area/app'
 import SignScreen from '@local/sign/app'
+import CidrScreen from '@local/cidr/app'
 import Home from './src/Home'
 import type { RootStack } from './src/routes'
 
@@ -12,6 +13,7 @@ const Stack = createNativeStackNavigator<RootStack>()
 const pages: Record<ToolId, ComponentType> = {
   'floor-area': FloorAreaScreen,
   sign: SignScreen,
+  cidr: CidrScreen,
 }
 
 export default function App() {

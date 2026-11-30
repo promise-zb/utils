@@ -3,11 +3,13 @@ import { tools, type ToolId } from '@local/shared'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import FloorAreaPage from '@local/floor-area/web'
 import SignPage from '@local/sign/web'
+import CidrPage from '@local/cidr/web'
 import Home from './Home'
 
 const pages: Record<ToolId, ComponentType> = {
   'floor-area': FloorAreaPage,
   sign: SignPage,
+  cidr: CidrPage,
 }
 
 function ToolNav() {

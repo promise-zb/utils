@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@local/cidr": "workspace:*",
     "@local/floor-area": "workspace:*",
     "@local/shared": "workspace:*",
     "@local/sign": "workspace:*",
