@@ -1,19 +1,12 @@
-import { useRef, useState, type ComponentRef } from 'react'
+import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import {
-  cidrFromParts,
   compareCovers,
   coverMessage,
-  emptyParts,
   netMessage,
   netSideOf,
-  numberChoices,
-  octetText,
-  partKey,
-  partsFromCidr,
-  prefixText,
+  readCidr,
   saveHistory,
-  type CidrParts,
 } from '../src/index'
 
 interface CidrFieldProps {
@@ -24,144 +17,61 @@ interface CidrFieldProps {
   onCommit: (cidr: string) => void
 }
 
-const names = ['第一段', '第二段', '第三段', '第四段', '前缀']
-const octetOptions = numberChoices(255)
-const prefixOptions = numberChoices(32)
-
 function CidrField({ label, action, history, keep = false, onCommit }: CidrFieldProps) {
-  const [parts, setParts] = useState<CidrParts>(emptyParts)
-  const [menu, setMenu] = useState<number | null>(null)
+  const [text, setText] = useState('')
+  const [open, setOpen] = useState(false)
   const [hint, setHint] = useState('')
-  const inputs = useRef<Array<ComponentRef<typeof TextInput> | null>>([])
-  const cidr = cidrFromParts(parts)
+  const cidr = readCidr(text)
   const side = cidr ? netSideOf(cidr) : null
-  const ready = cidr !== null
 
   function commit() {
-    const cidr = cidrFromParts(parts)
     if (!cidr) {
-      setHint('四段填 0 到 255，前缀填 0 到 32')
+      setHint('请输入网段，例如 10.0.0.0/8')
       return
     }
     setHint('')
     onCommit(cidr)
-    setParts(keep ? (partsFromCidr(cidr) ?? emptyParts) : emptyParts)
+    setText(keep ? cidr : '')
   }
 
   function pick(value: string) {
-    const next = partsFromCidr(value)
+    const next = readCidr(value)
     if (!next) return
     setHint('')
-    setParts(next)
-    setMenu(null)
-  }
-
-  function choose(index: number, value: string) {
-    const key = partKey(index)
-    setParts((current) => ({ ...current, [key]: value }))
-    setHint('')
-    setMenu(null)
-    if (index < 4) inputs.current[index + 1]?.focus()
-  }
-
-  function edit(index: number, raw: string) {
-    const key = partKey(index)
-    const dotted = raw.includes('.')
-    const digits = raw.replace(/\D/g, '')
-    const text = index < 4 ? octetText(raw) : prefixText(raw)
-    setParts((current) => ({ ...current, [key]: text }))
-    setHint('')
-    const limit = index < 4 ? 3 : 2
-    if (index < 4 && (dotted || digits.length >= limit)) inputs.current[index + 1]?.focus()
+    setText(next)
+    setOpen(false)
   }
 
   return (
     <View style={styles.entry}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.boxes}>
-        {[0, 1, 2, 3].map((index) => (
-          <View key={names[index]} style={styles.piece}>
-            {index > 0 ? <Text style={styles.sep}>.</Text> : null}
-            <View style={styles.combo}>
-              <TextInput
-                ref={(node) => {
-                  inputs.current[index] = node
-                }}
-                accessibilityLabel={names[index]}
-                keyboardType="number-pad"
-                value={parts[partKey(index)]}
-                style={styles.box}
-                onChangeText={(value) => edit(index, value)}
-                onKeyPress={({ nativeEvent }) => {
-                  if (
-                    nativeEvent.key === 'Backspace' &&
-                    parts[partKey(index)] === '' &&
-                    index > 0
-                  ) {
-                    inputs.current[index - 1]?.focus()
-                  }
-                }}
-              />
-              <Pressable
-                accessibilityLabel={`选择${names[index]}`}
-                onPress={() => setMenu((current) => (current === index ? null : index))}
-              >
-                <Text style={styles.caret}>▾</Text>
-              </Pressable>
-              {menu === index ? (
-                <ScrollView style={styles.drop} nestedScrollEnabled>
-                  {octetOptions.map((item) => (
-                    <Pressable key={item} onPress={() => choose(index, item)}>
-                      <Text style={styles.dropItem}>{item}</Text>
-                    </Pressable>
-                  ))}
-                </ScrollView>
-              ) : null}
-            </View>
-          </View>
-        ))}
-        <Text style={styles.sep}>/</Text>
-        <View style={styles.combo}>
-          <TextInput
-            ref={(node) => {
-              inputs.current[4] = node
-            }}
-            accessibilityLabel={names[4]}
-            keyboardType="number-pad"
-            value={parts.prefix}
-            style={[styles.box, styles.prefix]}
-            onChangeText={(value) => edit(4, value)}
-            onSubmitEditing={commit}
-          />
-          <Pressable
-            accessibilityLabel={`选择${names[4]}`}
-            onPress={() => setMenu((current) => (current === 4 ? null : 4))}
-          >
-            <Text style={styles.caret}>▾</Text>
-          </Pressable>
-          {menu === 4 ? (
-            <ScrollView style={styles.drop} nestedScrollEnabled>
-              {prefixOptions.map((item) => (
-                <Pressable key={item} onPress={() => choose(4, item)}>
-                  <Text style={styles.dropItem}>{item}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          ) : null}
-        </View>
+      <View style={styles.line}>
+        <Text style={styles.label}>{label}</Text>
+        <TextInput
+          accessibilityLabel={label}
+          placeholder="例如 10.0.0.0/8"
+          value={text}
+          style={styles.input}
+          autoCapitalize="none"
+          autoCorrect={false}
+          onChangeText={(value) => {
+            setText(value)
+            setHint('')
+          }}
+          onSubmitEditing={commit}
+        />
+        <Pressable onPress={commit} disabled={!cidr}>
+          <Text style={[styles.confirm, !cidr ? styles.confirmOff : null]}>{action}</Text>
+        </Pressable>
+        {side ? <Text style={[styles.net, styles[side]]}>{netMessage[side]}</Text> : null}
+        <Pressable
+          accessibilityLabel="选择已测网段"
+          style={styles.filter}
+          onPress={() => setOpen((current) => !current)}
+        >
+          <Text style={styles.filterMark}>{history.length > 0 ? '选择已测网段' : '暂无记录'}</Text>
+        </Pressable>
       </View>
-      <Pressable onPress={commit} disabled={!ready}>
-        <Text style={[styles.confirm, !ready ? styles.confirmOff : null]}>{action}</Text>
-      </Pressable>
-      {side ? <Text style={[styles.net, styles[side]]}>{netMessage[side]}</Text> : null}
-      <Pressable
-        accessibilityLabel="选择已测网段"
-        style={styles.filter}
-        onPress={() => setMenu((current) => (current === -1 ? null : -1))}
-      >
-        <Text style={styles.filterMark}>{history.length > 0 ? '选择已测网段' : '暂无记录'}</Text>
-      </Pressable>
-      {menu === -1 ? (
+      {open ? (
         <View style={styles.menu}>
           {history.length > 0 ? (
             history.map((item) => (
@@ -192,7 +102,7 @@ export default function CidrScreen() {
   return (
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <Text style={styles.desc}>
-        先确定基准网段，再加入要对比的网段。每段可以手填，也可以下拉选择。
+        先确定基准网段，再加入要对比的网段。只接受网段，例如 10.0.0.0/8。
       </Text>
       <CidrField
         label="基准"
@@ -238,36 +148,18 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, backgroundColor: '#f5f6f8' },
   desc: { color: '#666' },
   entry: { gap: 8 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   label: { color: '#667085' },
-  boxes: { flexDirection: 'row', alignItems: 'center', gap: 4, flexWrap: 'wrap' },
-  piece: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  sep: { color: '#98a2b3' },
-  combo: { position: 'relative' },
-  box: {
-    width: 64,
+  input: {
+    flexGrow: 1,
+    minWidth: 160,
     height: 40,
-    paddingRight: 14,
-    borderWidth: 1,
-    borderColor: '#d0d5dd',
-    borderRadius: 6,
-    backgroundColor: '#fff',
-    textAlign: 'center',
-  },
-  caret: { position: 'absolute', right: 4, top: 10, color: '#667085' },
-  drop: {
-    position: 'absolute',
-    top: 42,
-    left: 0,
-    zIndex: 3,
-    width: 72,
-    maxHeight: 180,
+    paddingHorizontal: 10,
     borderWidth: 1,
     borderColor: '#d0d5dd',
     borderRadius: 6,
     backgroundColor: '#fff',
   },
-  dropItem: { paddingVertical: 6, textAlign: 'center' },
-  prefix: { width: 72 },
   confirm: { color: '#e11d48', fontSize: 16 },
   confirmOff: { color: '#f0a3b0' },
   net: {

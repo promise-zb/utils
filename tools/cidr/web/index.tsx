@@ -18,7 +18,8 @@ export default function CidrPage() {
     <main className="cidr">
       <h1>CIDR 是否覆盖的对比</h1>
       <p>
-        先确定基准网段，再加入要对比的网段。每段可以手填，也可以下拉选择。测过的网段会留在这台浏览器里。
+        先确定基准网段，再加入要对比的网段。只接受网段，例如
+        10.0.0.0/8。测过的网段会留在这台浏览器里。
       </p>
       <CidrField
         label="基准"
