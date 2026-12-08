@@ -12,6 +12,7 @@
     "@local/floor-area": "workspace:*",
     "@local/shared": "workspace:*",
     "@local/sign": "workspace:*",
+    "@local/sz-map": "workspace:*",
     "@local/ui-web": "workspace:*",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "5.4.149",

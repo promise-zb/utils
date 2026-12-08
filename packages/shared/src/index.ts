@@ -17,6 +17,12 @@ export const tools = [
     path: '/tools/cidr',
     summary: '对比基准网段是否覆盖其他网段',
   },
+  {
+    id: 'sz-map',
+    name: '深圳规划地图',
+    path: '/tools/sz-map',
+    summary: '把地籍图图例和法定图则公布标在深圳市地图上',
+  },
 ] as const
 
 export type ToolId = (typeof tools)[number]['id']

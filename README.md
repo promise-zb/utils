@@ -9,8 +9,9 @@
 | 图纸面积计算        | `/tools/floor-area` | 识别图纸上的长度并计算面积。没有长度时提示「没有长度，无需计算」 | `tools/floor-area` |
 | 签名助手            | `/tools/sign`       | 给 PDF 手写签名。只在本机处理，不上传。Word 需先另存为 PDF       | `tools/sign`       |
 | CIDR 是否覆盖的对比 | `/tools/cidr`       | 对比基准网段是否覆盖其他网段。只接受带前缀的 CIDR                | `tools/cidr`       |
+| 深圳规划地图        | `/tools/sz-map`     | 把地籍图图例和法定图则公布标在深圳市地图上                       | `tools/sz-map`     |
 
-更细的说明在 [docs/floor-area.md](docs/floor-area.md)、[docs/sign.md](docs/sign.md) 和 [docs/cidr.md](docs/cidr.md)。
+更细的说明在 [docs/floor-area.md](docs/floor-area.md)、[docs/sign.md](docs/sign.md)、[docs/cidr.md](docs/cidr.md) 和 [docs/sz-map.md](docs/sz-map.md)。
 
 ## 运行
 

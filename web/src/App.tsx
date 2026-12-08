@@ -4,12 +4,14 @@ import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import FloorAreaPage from '@local/floor-area/web'
 import SignPage from '@local/sign/web'
 import CidrPage from '@local/cidr/web'
+import SzMapPage from '@local/sz-map/web'
 import Home from './Home'
 
 const pages: Record<ToolId, ComponentType> = {
   'floor-area': FloorAreaPage,
   sign: SignPage,
   cidr: CidrPage,
+  'sz-map': SzMapPage,
 }
 
 function ToolNav() {

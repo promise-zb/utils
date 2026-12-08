@@ -38,4 +38,4 @@ pnpm fmt
 3. `web/src/App.tsx` 和 `app/App.tsx` 的 `pages` 里接上路由。
 4. 用户没说只做一端时，web 和 app 都要能用。
 
-CIDR 对比的说明在 [cidr.md](cidr.md)。
+CIDR 对比的说明在 [cidr.md](cidr.md)。深圳规划地图的说明在 [sz-map.md](sz-map.md)。

@@ -64,6 +64,7 @@ body {
 .home a {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
   min-height: 180px;
   padding: 20px;
@@ -73,18 +74,61 @@ body {
   text-decoration: none;
 }
 
+.home span.home-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.home-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home .home-icon-floor-area {
+  background: #eff4ff;
+  color: #175cd3;
+}
+
+.home .home-icon-sign {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.home .home-icon-cidr {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.home .home-icon-sz-map {
+  background: #eef4ff;
+  color: #175cd3;
+}
+
 @media (max-width: 640px) {
   .home ul {
     grid-template-columns: 1fr;
   }
 }
 
-.home strong,
-.home span {
-  display: block;
+.home strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .home span {
+  display: block;
   margin-top: 4px;
   color: #666;
 }
